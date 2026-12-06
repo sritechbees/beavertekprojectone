@@ -8,12 +8,14 @@ import CaseStudies from "./WorkThatMoves";
 import DrivingSuccess from "./DrivingSuccess";
 import TheRightShape from "./TheRightShape";
 import GoodQuestions from "./GoodQuestions";
-import NeedSenior from "./NeedSenior";
+
 
 
 
 import App_layout from "@/component/layout/app_layout";
 import Herosection from "./herosection";
+
+
 
 export default function Home() {
   return (

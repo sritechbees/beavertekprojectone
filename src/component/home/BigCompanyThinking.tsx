@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -6,10 +7,10 @@ import {
   ArrowUpRight,
   MapPin,
   Globe2,
-  MoveUpRight,
 } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Image from "next/image";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -55,6 +56,7 @@ export default function BigCompanyThinking() {
       />
 
       <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
         {/* CENTER HEADING */}
         <div
           className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 lg:mb-12"
@@ -62,17 +64,16 @@ export default function BigCompanyThinking() {
         >
           <Eyebrow>Who we are</Eyebrow>
 
-         <h2 className="text-[clamp(1.9rem,4.2vw,3.55rem)] font-extrabold leading-[1.1] tracking-[-0.045em]">
-  <span className="block text-gray-950">
-    Big company thinking.
-  </span>
+          <h2 className="text-[clamp(1.9rem,4.2vw,3.55rem)] font-extrabold leading-[1.1] tracking-[-0.045em]">
+            <span className="block text-gray-950">
+              Big company thinking.
+            </span>
 
-  <span
-    className="mt-1 block bg-[linear-gradient(135deg,#29B6F0_0%,#3E7BD6_35%,#7A4FD1_65%,#B93FC9_100%)] bg-clip-text text-transparent"
-  >
-    Built for growing teams.
-  </span>
-</h2>
+            <span className="mt-1 block bg-[linear-gradient(135deg,#29B6F0_0%,#3E7BD6_35%,#7A4FD1_65%,#B93FC9_100%)] bg-clip-text text-transparent">
+              Built for growing teams.
+            </span>
+          </h2>
+
           <div className="mx-auto mt-5 h-[3px] w-16 rounded-full bg-brand-gradient sm:mt-6 sm:w-20" />
 
           <p className="mt-4 text-[9px] font-bold uppercase tracking-[0.17em] text-[#596579] sm:mt-5 sm:text-[10px] sm:tracking-[0.2em]">
@@ -85,83 +86,147 @@ export default function BigCompanyThinking() {
 
         {/* MAIN TWO COLUMN LAYOUT */}
         <div className="grid items-start gap-6 md:gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
+
           {/* LEFT SIDE - GLOBAL PRESENCE CARD */}
           <div className="min-w-0" data-aos="fade-right">
+
             {/* GLOBAL PRESENCE CARD */}
             <div
               className="relative min-h-[290px] overflow-hidden rounded-2xl border border-[#E7ECF3] bg-white p-4 shadow-[0_16px_45px_rgba(16,24,40,0.08)] sm:min-h-[310px] sm:rounded-3xl sm:p-6 lg:min-h-[320px]"
               data-aos="fade-up"
               data-aos-delay="120"
             >
-              {/* WORLD MAP WATERMARK - SOFT SHADOW BACKGROUND */}
-              <svg
+
+              {/* REAL WORLD MAP BACKGROUND */}
+              <div
                 aria-hidden="true"
-                viewBox="0 0 900 480"
-                className="pointer-events-none absolute -right-20 top-1/2 z-0 w-[125%] max-w-none -translate-y-1/2 opacity-[0.11] sm:-right-10 sm:w-[115%]"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
               >
-                <defs>
-                  <linearGradient
-                    id="presenceMapGradient"
-                    x1="100"
-                    y1="70"
-                    x2="800"
-                    y2="420"
-                  >
-                    <stop offset="0%" stopColor="#29B6F0" />
-                    <stop offset="45%" stopColor="#3E7BD6" />
-                    <stop offset="75%" stopColor="#7A4FD1" />
-                    <stop offset="100%" stopColor="#B93FC9" />
-                  </linearGradient>
-                  <filter
-                    id="presenceMapShadow"
-                    x="-20%"
-                    y="-20%"
-                    width="140%"
-                    height="140%"
-                  >
-                    <feGaussianBlur stdDeviation="7" />
-                  </filter>
-                </defs>
+                <Image
+                  src="https://commons.wikimedia.org/wiki/Special:Redirect/file/WorldMap-Blank-Noborders.svg"
+                  alt="" height={20} width={20}
+                  className="absolute inset-0 h-full w-full object-fill opacity-[0.13]"
+                  draggable="false"
+                />
 
-                {/* Soft shadow silhouette */}
-                <g
-                  fill="url(#presenceMapGradient)"
-                  stroke="url(#presenceMapGradient)"
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                  filter="url(#presenceMapShadow)"
+                {/* MAP LOCATION MARKERS AND CONNECTION */}
+                <svg
+                  viewBox="0 0 1000 520"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 h-full w-full"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path d="M105 105L145 65L205 55L245 78L292 82L325 120L302 157L270 169L254 211L215 230L190 278L155 258L137 210L105 177L105 105Z" />
-                  <path d="M278 245L315 263L332 310L310 358L294 405L270 377L258 330L245 278Z" />
-                  <path d="M405 110L440 88L478 100L500 125L478 151L445 155L420 135Z" />
-                  <path d="M438 170L485 165L515 202L500 255L480 300L450 337L420 300L405 250L400 205Z" />
-                  <path d="M500 110L550 75L625 65L700 90L760 125L805 170L770 205L720 195L690 230L650 215L620 245L580 215L535 175Z" />
-                  <path d="M610 220L640 235L655 275L638 310L615 285L600 245Z" />
-                  <path d="M725 335L765 320L805 345L790 380L750 390L720 360Z" />
-                </g>
+                  <defs>
+                    <linearGradient
+                      id="presenceMapGradient"
+                      x1="190"
+                      y1="190"
+                      x2="630"
+                      y2="255"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stopColor="#29B6F0" />
+                      <stop offset="35%" stopColor="#3E7BD6" />
+                      <stop offset="70%" stopColor="#7A4FD1" />
+                      <stop offset="100%" stopColor="#B93FC9" />
+                    </linearGradient>
 
-                {/* Fine connection arcs */}
-                <g
-                  fill="none"
-                  stroke="url(#presenceMapGradient)"
-                  strokeWidth="2"
-                  strokeDasharray="7 10"
-                  opacity=".7"
-                >
-                  <path d="M190 190Q430 -5 630 255" />
-                  <path d="M190 190Q430 430 630 255" />
-                </g>
-                <circle cx="190" cy="190" r="9" fill="#29B6F0" />
-                <circle cx="630" cy="255" r="9" fill="#B93FC9" />
-              </svg>
+                    <filter
+                      id="presenceMapGlow"
+                      x="-100%"
+                      y="-100%"
+                      width="300%"
+                      height="300%"
+                    >
+                      <feGaussianBlur stdDeviation="9" />
+                    </filter>
+                  </defs>
+
+                  {/* CONNECTION CURVE */}
+                  <path
+                    d="M190 190 C 300 40, 470 45, 630 255"
+                    stroke="url(#presenceMapGradient)"
+                    strokeWidth="3"
+                    strokeDasharray="8 10"
+                    strokeLinecap="round"
+                    fill="none"
+                    opacity="0.85"
+                  />
+
+                  {/* SECONDARY CONNECTION */}
+                  <path
+                    d="M190 190 Q 430 440 630 255"
+                    stroke="url(#presenceMapGradient)"
+                    strokeWidth="2"
+                    strokeDasharray="5 12"
+                    strokeLinecap="round"
+                    fill="none"
+                    opacity="0.45"
+                  />
+
+                  {/* IRVINE LOCATION */}
+                  <circle
+                    cx="190"
+                    cy="190"
+                    r="27"
+                    fill="#29B6F0"
+                    opacity="0.25"
+                    filter="url(#presenceMapGlow)"
+                  />
+
+                  <circle
+                    cx="190"
+                    cy="190"
+                    r="15"
+                    fill="#29B6F0"
+                    opacity="0.16"
+                  />
+
+                  <circle
+                    cx="190"
+                    cy="190"
+                    r="7"
+                    fill="#29B6F0"
+                    stroke="white"
+                    strokeWidth="3"
+                  />
+
+                  {/* CHENNAI LOCATION */}
+                  <circle
+                    cx="630"
+                    cy="255"
+                    r="27"
+                    fill="#B93FC9"
+                    opacity="0.25"
+                    filter="url(#presenceMapGlow)"
+                  />
+
+                  <circle
+                    cx="630"
+                    cy="255"
+                    r="15"
+                    fill="#B93FC9"
+                    opacity="0.16"
+                  />
+
+                  <circle
+                    cx="630"
+                    cy="255"
+                    r="7"
+                    fill="#B93FC9"
+                    stroke="white"
+                    strokeWidth="3"
+                  />
+                </svg>
+              </div>
 
               {/* CARD ACCENTS */}
               <div className="pointer-events-none absolute -right-20 -top-24 z-0 h-52 w-52 rounded-full bg-[#29B6F0]/[0.07] blur-[70px]" />
+
               <div className="pointer-events-none absolute -bottom-24 -left-16 z-0 h-44 w-44 rounded-full bg-[#7A4FD1]/[0.07] blur-[65px]" />
 
               <div className="relative z-10">
+
                 {/* CARD HEADER */}
                 <div className="mb-6 flex items-center justify-between gap-3 sm:mb-7">
                   <div>
@@ -181,6 +246,7 @@ export default function BigCompanyThinking() {
 
                 {/* LOCATIONS */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
+
                   {/* IRVINE */}
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#29B6F0]/10 text-[#29B6F0] sm:h-11 sm:w-11">
@@ -191,6 +257,7 @@ export default function BigCompanyThinking() {
                       <p className="text-[11px] font-bold tracking-[0.12em] text-[#101828] sm:text-sm">
                         IRVINE, CA
                       </p>
+
                       <p className="mt-1 text-[10px] text-[#667085] sm:text-[11px]">
                         United States
                       </p>
@@ -214,11 +281,13 @@ export default function BigCompanyThinking() {
                       <p className="text-[11px] font-bold tracking-[0.12em] text-[#101828] sm:text-sm">
                         CHENNAI, INDIA
                       </p>
+
                       <p className="mt-1 text-[10px] text-[#667085] sm:text-[11px]">
                         Engineering Hub
                       </p>
                     </div>
                   </div>
+
                 </div>
 
                 {/* MOBILE CONNECTOR */}
@@ -231,11 +300,11 @@ export default function BigCompanyThinking() {
                   </p>
 
                   <div className="flex items-center gap-1.5 text-[9px] font-semibold text-[#3E7BD6] sm:gap-2 sm:text-[10px]">
-  <span className="h-1.5 w-1.5 rounded-full bg-[#29B6F0] shadow-[0_0_8px_#29B6F0]" />
-  ENGINEERING EXCELLENCE
- 
-</div>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#29B6F0] shadow-[0_0_8px_#29B6F0]" />
+                    ENGINEERING EXCELLENCE
+                  </div>
                 </div>
+
               </div>
             </div>
           </div>
@@ -277,6 +346,7 @@ export default function BigCompanyThinking() {
               </span>
             </Link>
           </div>
+
         </div>
       </div>
     </section>
