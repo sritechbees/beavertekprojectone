@@ -543,7 +543,7 @@ export default function Footer() {
 
             <div className="space-y-3">
   {[
-    ["Email", "info@beavertek.com"],
+    ["Email", " beavermedia@beavertek.com"],
     ["USA", "Irvine, California", "+1 (949) 885-6193"],
     ["India", "Tamil Nadu", "+91 99620 92583"],
   ].map(([label, location, phone]) => (

@@ -220,7 +220,6 @@ export default function ProductsSection() {
           <span className="text-base">↓</span>
         </Link>
       </div>
-
     </div>
   </div>
 </section>

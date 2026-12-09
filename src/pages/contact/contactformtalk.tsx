@@ -259,7 +259,7 @@ const handleSubmit = async (
                     href="mailto:info@beavertek.com"
                     className="bg-[linear-gradient(135deg,#29B6F0_0%,#3E7BD6_35%,#7A4FD1_65%,#B93FC9_100%)] bg-clip-text font-semibold text-transparent transition-opacity hover:opacity-80"
                   >
-                    info@beavertek.com
+                    beavermedia@beavertek.com
                   </a>{" "}
                   or message us here.
                 </p>
@@ -540,7 +540,7 @@ const handleSubmit = async (
                       </p>
 
                       <p className="mt-1 truncate text-sm font-semibold text-white transition-colors duration-300 group-hover:text-[#29B6F0] sm:text-[15px]">
-                        info@beavertek.com
+                        beavermedia@beavertek.com
                       </p>
                     </div>
 
@@ -613,33 +613,33 @@ const handleSubmit = async (
                     </span>
                   </a>
 
-                  {/* WEBSITE */}
-                  <a
-                    href="https://beavertek.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-aos="fade-up"
-                    data-aos-delay="300"
-                    className="group flex w-full items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-4 py-3.5 transition-all duration-300 hover:border-[#29B6F0]/30 hover:bg-white/[0.05] sm:gap-4 sm:px-5 sm:py-4"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#29B6F0]/10 text-[#29B6F0] transition-all duration-300 group-hover:bg-[#29B6F0]/15 group-hover:shadow-[0_0_20px_rgba(41,182,240,0.12)] sm:h-11 sm:w-11">
-                      <Globe size={19} strokeWidth={1.8} />
-                    </div>
+                                 {/* LINKEDIN */}
+<a
+  href="https://www.linkedin.com/company/beavertek-innovative-technology/home/"
+  target="_blank"
+  rel="noopener noreferrer"
+  data-aos="fade-up"
+  data-aos-delay="300"
+  className="group flex w-full items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-4 py-3.5 transition-all duration-300 hover:border-[#0A66C2]/40 hover:bg-white/[0.05] sm:gap-4 sm:px-5 sm:py-4"
+>
+  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] transition-all duration-300 group-hover:bg-[#0A66C2]/15 group-hover:shadow-[0_0_20px_rgba(10,102,194,0.15)] sm:h-11 sm:w-11">
+    <span className="text-xl font-bold">in</span>
+  </div>
 
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#7A7A7A] sm:text-[11px]">
-                        Website
-                      </p>
+  <div className="min-w-0 flex-1">
+    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#7A7A7A] sm:text-[11px]">
+      LinkedIn
+    </p>
 
-                      <p className="mt-1 text-sm font-semibold text-white transition-colors duration-300 group-hover:text-[#29B6F0] sm:text-[15px]">
-                        beavertek.com
-                      </p>
-                    </div>
+    <p className="mt-1 text-sm font-semibold text-white transition-colors duration-300 group-hover:text-[#0A66C2] sm:text-[15px]">
+      BeaverTek
+    </p>
+  </div>
 
-                    <span className="shrink-0 text-[#52525B] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#29B6F0]">
-                      ↗
-                    </span>
-                  </a>
+  <span className="shrink-0 text-[#52525B] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#0A66C2]">
+    ↗
+  </span>
+</a>
 
                   {/* ADDRESS */}
                   <div
@@ -657,7 +657,7 @@ const handleSubmit = async (
                       </p>
 
                       <p className="mt-1 text-sm font-semibold leading-6 text-white sm:text-[15px]">
-                        Irvine, CA 92620, Chennai, India
+                        Irvine, CA USA, Chennai, India
                       </p>
                     </div>
                   </div>

@@ -228,7 +228,7 @@ function Herosection() {
               Your trusted partner in IT managed services and innovative
               technology solutions. BeaverTek helps growing companies ship
               custom software, put AI to work, see their data clearly and
-              stay secure led from California, engineered by our team in India.
+              stay secure. Led from California and engineered by our team in India.
             </p>
           </div>
 
