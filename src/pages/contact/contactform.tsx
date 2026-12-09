@@ -6,17 +6,40 @@ import Image from "next/image";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
-
+import Link from "next/link";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import countryCodes from "country-codes-list";
 import {
-  Clock3,
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+  parsePhoneNumberFromString,
+  type CountryCode,
+} from "libphonenumber-js/max";
 
 const BEAVERTEK_GRADIENT =
   "linear-gradient(135deg,#29B6F0 0%,#3E7BD6 35%,#7A4FD1 65%,#B93FC9 100%)";
+
+/* COUNTRY FLAG FROM ISO COUNTRY CODE */
+const getCountryFlag = (countryCode: string) => {
+  if (!countryCode || countryCode.length !== 2) return "🌐";
+
+  return countryCode
+    .toUpperCase()
+    .split("")
+    .map((char) => String.fromCodePoint(127397 + char.charCodeAt(0)))
+    .join("");
+};
+
+/* ALL COUNTRIES WITH THEIR INTERNATIONAL CALLING CODES */
+const allCountries = countryCodes.customArray(
+  {
+    name: "{countryNameEn}",
+    value: "{countryCode}",
+    callingCode: "{countryCallingCode}",
+  },
+  {
+    sortBy: "name",
+    filter: (country) => country.countryCallingCode.length > 0,
+  },
+);
 
 type ContactFormData = {
   name: string;
@@ -43,6 +66,11 @@ function Contactform() {
   const [error, setError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [countryCode, setCountryCode] = useState("IN");
+
+  const selectedCountry = allCountries.find(
+    (country) => country.value === countryCode,
+  );
 
   /* AOS INITIALIZATION */
   useEffect(() => {
@@ -72,22 +100,52 @@ function Contactform() {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
   };
 
-  /* PHONE NUMBER VALIDATION */
-  const isValidPhone = (value: string) => {
-    const normalizedPhone = value.trim();
+  /* COUNTRY-SPECIFIC PHONE NUMBER VALIDATION */
+  const validatePhoneNumber = (
+    value: string,
+    selectedCountryCode: string,
+  ) => {
+    try {
+      const normalizedPhone = value.trim();
 
-    return (
-      /^\+?[0-9\s()-]+$/.test(normalizedPhone) &&
-      normalizedPhone.replace(/\D/g, "").length >= 7 &&
-      normalizedPhone.replace(/\D/g, "").length <= 15
-    );
+      // Reject letters and unsupported characters.
+      if (!/^\+?[0-9\s().-]+$/.test(normalizedPhone)) {
+        return null;
+      }
+
+      // Validate ISO country code.
+      if (!/^[A-Z]{2}$/i.test(selectedCountryCode)) {
+        return null;
+      }
+
+      const parsedPhone = parsePhoneNumberFromString(
+        normalizedPhone,
+        selectedCountryCode.toUpperCase() as CountryCode,
+      );
+
+      // Reject invalid, incomplete, or extra-length numbers.
+      if (!parsedPhone || !parsedPhone.isValid()) {
+        return null;
+      }
+
+      // Ensure the number belongs to the selected country.
+      if (
+        parsedPhone.country !== selectedCountryCode.toUpperCase()
+      ) {
+        return null;
+      }
+
+      return parsedPhone;
+    } catch {
+      return null;
+    }
   };
 
   /* INPUT CHANGE */
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
 
@@ -101,87 +159,93 @@ function Contactform() {
     }
   };
 
- 
-/* FORM SUBMISSION — SEND EMAIL THROUGH API */
-const handleSubmit = async (
-  e: React.FormEvent<HTMLFormElement>
-) => {
-  e.preventDefault();
+  /* FORM SUBMISSION — SEND EMAIL THROUGH API */
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>,
+  ) => {
+    e.preventDefault();
 
-  if (isSubmitting) return;
+    if (isSubmitting) return;
 
-  const name = formData.name.trim();
-  const email = formData.email.trim();
-  const phone = formData.phone.trim();
-  const company = formData.company.trim();
-  const help = formData.help;
-  const message = formData.message.trim();
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const phone = formData.phone.trim();
+    const company = formData.company.trim();
+    const help = formData.help;
+    const message = formData.message.trim();
 
-  if (!name || !email || !phone || !help) {
-    setError("Please fill in all required fields.");
-    return;
-  }
-
-  if (!isValidName(name)) {
-    setError("Please enter a valid name using letters only.");
-    return;
-  }
-
-  if (!isValidEmail(email)) {
-    setError("Please enter a valid email address.");
-    return;
-  }
-
-  if (!isValidPhone(phone)) {
-    setError(
-      "Please enter a valid phone number with 7 to 15 digits."
-    );
-    return;
-  }
-
-  setError("");
-  setIsSubmitting(true);
-
-  try {
-    const response = await fetch("/api/sendmail", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        fullName: name,
-        email,
-        phone,
-        organization: company,
-        role: help,
-        message,
-      }),
-    });
-
-    const result = await response.json().catch(() => null);
-
-    if (!response.ok || result?.success !== true) {
-      throw new Error(
-        result?.message ||
-          "Unable to send your message. Please try again."
-      );
+    if (!name || !email || !phone || !help) {
+      setError("Please fill in all required fields.");
+      return;
     }
 
-    setFormData({ ...initialFormData });
-    setShowPopup(true);
-  } catch (err) {
-    console.error("Contact form submission error:", err);
+    if (!isValidName(name)) {
+      setError("Please enter a valid name using letters only.");
+      return;
+    }
 
-    setError(
-      err instanceof Error
-        ? err.message
-        : "Unable to send your message. Please try again."
-    );
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+    if (!isValidEmail(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
 
+    const parsedPhone = validatePhoneNumber(phone, countryCode);
+
+    if (!parsedPhone) {
+      setError(
+        `Please enter a valid phone number for ${
+          selectedCountry?.name || "the selected country"
+        }.`,
+      );
+      return;
+    }
+
+    // Send the normalized international number.
+    const fullPhoneNumber = parsedPhone.number;
+
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/sendmail", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: name,
+          email,
+          phone: fullPhoneNumber,
+          organization: company,
+          role: help,
+          message,
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || result?.success !== true) {
+        throw new Error(
+          result?.message ||
+            "Unable to send your message. Please try again.",
+        );
+      }
+
+      setFormData({ ...initialFormData });
+      setCountryCode("IN");
+      setShowPopup(true);
+    } catch (err) {
+      console.error("Contact form submission error:", err);
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send your message. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   /* CLOSE SUCCESS POPUP */
   const closePopup = () => {
@@ -232,7 +296,6 @@ const handleSubmit = async (
         {/* MAIN CONTAINER */}
         <div className="relative z-10 mx-auto w-full max-w-7xl">
           <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8 xl:gap-10">
-
             {/* LEFT — CONTACT FORM */}
             <div
               data-aos="fade-right"
@@ -291,26 +354,52 @@ const handleSubmit = async (
                   />
                 </div>
 
-                {/* PHONE NUMBER */}
+                {/* PHONE NUMBER WITH COUNTRY CALLING CODE */}
                 <div data-aos="fade-up" data-aos-delay="125">
                   <label htmlFor="phone" className={labelClass}>
-                    Phone Number{" "}
-                    <span className="text-red-500">*</span>
+                    Phone Number <span className="text-red-500">*</span>
                   </label>
 
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Enter your phone number"
-                    autoComplete="tel"
-                    inputMode="tel"
-                    maxLength={20}
-                    required
-                    className={inputClass}
-                  />
+                  <div className="flex w-full items-stretch gap-2">
+                    {/* COUNTRY NAME AND CALLING CODE */}
+                    <select
+                      value={countryCode}
+                      onChange={(e) => {
+                        setCountryCode(e.target.value);
+                        if (error) setError("");
+                      }}
+                      aria-label="Select country"
+                      className={`${inputClass} w-[135px] shrink-0 px-2 sm:w-[175px]`}
+                    >
+                      {allCountries.map((country) => (
+                        <option
+                          key={country.value}
+                          value={country.value}
+                        >
+                          {country.name} (+{country.callingCode})
+                        </option>
+                      ))}
+                    </select>
+
+                    {/* NATIONAL PHONE NUMBER */}
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Phone number"
+                      autoComplete="tel-national"
+                      inputMode="numeric"
+                      maxLength={20}
+                      required
+                      className={`${inputClass} min-w-0 flex-1 px-3 sm:px-4`}
+                    />
+                  </div>
+
+                  <p className="mt-1.5 text-xs text-gray-500">
+                    Enter a valid phone number for your selected country.
+                  </p>
                 </div>
 
                 {/* EMAIL */}
@@ -409,9 +498,7 @@ const handleSubmit = async (
                       Secure my operations
                     </option>
 
-                    <option value="Something else">
-                      Something else
-                    </option>
+                    <option value="Something else">Something else</option>
                   </select>
                 </div>
 
@@ -522,7 +609,6 @@ const handleSubmit = async (
 
                 {/* CONTACT DETAILS */}
                 <div className="mx-auto mt-7 grid w-full max-w-xl gap-3 sm:mt-8 sm:gap-4 md:mt-9">
-
                   {/* EMAIL */}
                   <a
                     href="mailto:info@beavertek.com"
@@ -565,19 +651,19 @@ const handleSubmit = async (
                       </p>
 
                       <div className="mt-1 space-y-0.5">
-                        <a
+                        <Link
                           href="tel:+19498856193"
                           className="block break-words text-sm font-semibold text-white hover:text-[#29B6F0] sm:text-[15px]"
                         >
                           USA: +1 (949) 885-6193
-                        </a>
+                        </Link>
 
-                        <a
+                        <Link
                           href="tel:+919962092583"
                           className="block break-words text-sm font-semibold text-white hover:text-[#29B6F0] sm:text-[15px]"
                         >
                           India: +91 99620 92583
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -666,23 +752,53 @@ const handleSubmit = async (
                   <div
                     data-aos="fade-up"
                     data-aos-delay="400"
-                    className="flex w-full items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4"
+                    className="grid w-full grid-cols-4 gap-2 sm:gap-3"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3E7BD6]/10 text-[#3E7BD6] sm:h-11 sm:w-11">
-                      <Clock3 size={19} strokeWidth={1.8} />
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.025] px-2 py-4 text-center sm:px-4">
+                      <p className="text-xl font-bold text-white sm:text-2xl">
+                        4.5M+
+                      </p>
+                      <p className="mt-1 text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        MONTHLY
+                      </p>
+                      <p className="text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        TRANSACTIONS
+                      </p>
                     </div>
 
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#7A7A7A] sm:text-[11px]">
-                        Business Hours
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.025] px-2 py-4 text-center sm:px-4">
+                      <p className="text-xl font-bold text-white sm:text-2xl">
+                        80+
                       </p>
-
-                      <p className="mt-1 text-sm font-semibold text-white sm:text-[15px]">
-                        Monday – Friday
+                      <p className="mt-1 text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        YEARS OF COMBINED
                       </p>
+                      <p className="text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        EXPERIENCE
+                      </p>
+                    </div>
 
-                      <p className="mt-0.5 text-xs text-[#A0A0A8] sm:text-[13px]">
-                        10:00 AM – 6:00 PM
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.025] px-2 py-4 text-center sm:px-4">
+                      <p className="text-xl font-bold text-white sm:text-2xl">
+                        150+
+                      </p>
+                      <p className="mt-1 text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        HAPPY
+                      </p>
+                      <p className="text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        CLIENTS
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.025] px-2 py-4 text-center sm:px-4">
+                      <p className="text-xl font-bold text-white sm:text-2xl">
+                        2
+                      </p>
+                      <p className="mt-1 text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        GLOBAL
+                      </p>
+                      <p className="text-[9px] font-semibold tracking-wide text-[#A0A0A8] sm:text-[11px]">
+                        LOCATIONS
                       </p>
                     </div>
                   </div>
