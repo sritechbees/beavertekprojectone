@@ -7,77 +7,57 @@ type ApiResponse = {
   message: string;
 };
 
+type ContactRequest = {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  organization?: string;
+  role?: string;
+  message?: string;
+};
+
+const clean = (value: unknown): string =>
+  typeof value === "string" ? value.trim() : "";
+
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<ApiResponse>
+  res: NextApiResponse<ApiResponse>,
 ) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
 
     return res.status(405).json({
       success: false,
-      message: "Method not allowed",
+      message: "Method not allowed.",
     });
   }
 
   try {
-    const {
-      fullName,
-      organization,
-      role,
-      email,
-      phone,
-      message,
-    } = req.body ?? {};
+    const body = (req.body ?? {}) as ContactRequest;
 
-    // REQUIRED FIELD VALIDATION
-    if (
-      typeof fullName !== "string" ||
-      !fullName.trim() ||
-      typeof email !== "string" ||
-      !email.trim() ||
-      typeof phone !== "string" ||
-      !phone.trim() ||
-      typeof role !== "string" ||
-      !role.trim()
-    ) {
+    const fullName = clean(body.fullName);
+    const email = clean(body.email).toLowerCase();
+    const phone = clean(body.phone);
+    const organization = clean(body.organization);
+    const role = clean(body.role);
+    const message = clean(body.message);
+
+    // Required field validation
+    if (!fullName || !email || !phone || !role) {
       return res.status(400).json({
         success: false,
-        message: "Name, email, phone, and service are required.",
+        message: "Please fill in all required fields.",
       });
     }
 
-    // OPTIONAL FIELD TYPE VALIDATION
+    // Length validation
     if (
-      (organization !== undefined &&
-        typeof organization !== "string") ||
-      (message !== undefined && typeof message !== "string")
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid form data.",
-      });
-    }
-
-    const cleanName = fullName.trim();
-    const cleanEmail = email.trim();
-    const cleanPhone = phone.trim();
-    const cleanCompany =
-      typeof organization === "string"
-        ? organization.trim()
-        : "";
-    const cleanRole = role.trim();
-    const cleanMessage =
-      typeof message === "string" ? message.trim() : "";
-
-    // LENGTH VALIDATION
-    if (
-      cleanName.length > 100 ||
-      cleanEmail.length > 254 ||
-      cleanPhone.length > 20 ||
-      cleanCompany.length > 150 ||
-      cleanRole.length > 200 ||
-      cleanMessage.length > 5000
+      fullName.length > 100 ||
+      email.length > 254 ||
+      phone.length > 30 ||
+      organization.length > 150 ||
+      role.length > 200 ||
+      message.length > 5000
     ) {
       return res.status(400).json({
         success: false,
@@ -85,27 +65,27 @@ export default async function handler(
       });
     }
 
-    // NAME VALIDATION
-    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ.'\s-]+$/.test(cleanName)) {
+    // Name validation
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ.'\s-]+$/.test(fullName)) {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid name.",
       });
     }
 
-    // EMAIL VALIDATION
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+    // Email validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid email address.",
       });
     }
 
-    // PHONE VALIDATION
-    const phoneDigits = cleanPhone.replace(/\D/g, "");
+    // Phone validation
+    const phoneDigits = phone.replace(/\D/g, "");
 
     if (
-      !/^\+?[0-9\s()-]+$/.test(cleanPhone) ||
+      !/^\+?[0-9\s()-]+$/.test(phone) ||
       phoneDigits.length < 7 ||
       phoneDigits.length > 15
     ) {
@@ -115,57 +95,112 @@ export default async function handler(
       });
     }
 
-    // EMAIL ENVIRONMENT VARIABLES
-   const emailUser = process.env.EMAIL_USER;
-const emailPassword = process.env.EMAIL_APP_PASSWORD;
-const ownerEmail = process.env.OWNER_EMAIL;
+    // Vercel environment variables
+    const emailUser = process.env.EMAIL_USER?.trim();
+    const emailPassword = process.env.EMAIL_APP_PASSWORD?.replace(/\s/g, "");
+    const ownerEmail = process.env.OWNER_EMAIL?.trim();
 
-if (!emailUser || !emailPassword || !ownerEmail) {
-  return res.status(500).json({
-    success: false,
-    message: "Email configuration is missing.",
-  });
-}
+    if (!emailUser || !emailPassword || !ownerEmail) {
+      console.error("Email configuration is missing.", {
+        EMAIL_USER: Boolean(emailUser),
+        EMAIL_APP_PASSWORD: Boolean(emailPassword),
+        OWNER_EMAIL: Boolean(ownerEmail),
+      });
 
-    // CREATE GMAIL TRANSPORTER
+      return res.status(500).json({
+        success: false,
+        message: "Email service is not configured. Please contact us directly.",
+      });
+    }
+
+    // Gmail transporter
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
         user: emailUser,
-        pass: emailPassword.replace(/\s/g, ""),
+        pass: emailPassword,
       },
     });
 
-    // SEND EMAIL
+    // Send email
     await transporter.sendMail({
       from: `"BeaverTek Website" <${emailUser}>`,
       to: ownerEmail,
-      replyTo: cleanEmail,
-      subject: `New BeaverTek Inquiry - ${cleanName}`,
-      text: `
-New inquiry received from the BeaverTek website.
+      replyTo: email,
+      subject: `New BeaverTek Inquiry - ${fullName}`,
 
-Full Name: ${cleanName}
-Email: ${cleanEmail}
-Phone: ${cleanPhone}
-Company: ${cleanCompany || "Not provided"}
-What can we help with?: ${cleanRole}
+      text: `
+New Contact Form Submission
+
+Full Name: ${fullName}
+Email: ${email}
+Phone: ${phone}
+Company: ${organization || "Not provided"}
+What can we help with?: ${role}
 
 Message:
-${cleanMessage || "Not provided"}
+${message || "No message provided"}
+      `,
+
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #222; line-height: 1.6;">
+          <h2 style="color: #3E7BD6;">New BeaverTek Contact Inquiry</h2>
+
+          <p><strong>Full Name:</strong> ${escapeHtml(fullName)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+          <p><strong>Company:</strong> ${escapeHtml(organization || "Not provided")}</p>
+          <p><strong>What can we help with?:</strong> ${escapeHtml(role)}</p>
+
+          <h3>Message</h3>
+          <p style="white-space: pre-wrap;">${escapeHtml(message || "No message provided")}</p>
+        </div>
       `,
     });
 
+    console.info("BeaverTek contact email sent successfully.");
+
     return res.status(200).json({
       success: true,
-      message: "Your inquiry has been sent successfully.",
+      message: "Your message has been sent successfully.",
     });
-  } catch (error) {
-    console.error("Nodemailer error:", error);
+
+  } catch (error: unknown) {
+    const err =
+      error instanceof Error ? error : new Error(String(error));
+
+    const details = error as {
+      code?: string;
+      command?: string;
+      responseCode?: number;
+    };
+
+    console.error("Nodemailer error details:", {
+      name: err.name,
+      message: err.message,
+      code: details?.code,
+      command: details?.command,
+      responseCode: details?.responseCode,
+    });
 
     return res.status(500).json({
       success: false,
       message: "Unable to send email. Please try again.",
     });
   }
+}
+
+// Escape HTML before inserting form values into the email
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[character];
+  });
 }

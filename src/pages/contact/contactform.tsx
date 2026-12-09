@@ -682,7 +682,7 @@ const handleSubmit = async (
                       </p>
 
                       <p className="mt-0.5 text-xs text-[#A0A0A8] sm:text-[13px]">
-                        9:00 AM – 6:00 PM
+                        10:00 AM – 6:00 PM
                       </p>
                     </div>
                   </div>
