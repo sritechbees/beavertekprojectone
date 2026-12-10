@@ -7,13 +7,14 @@ import {
   UsersRound,
   Headset,
   BrainCircuit,
+  ArrowUpRight,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 // =========================================
-// ENGAGEMENT MODELS DATA
+// ENGAGEMENT MODELS DATA — UNCHANGED
 // =========================================
 
 const engagementModels = [
@@ -73,35 +74,53 @@ function EngagementItem({
       data-aos="fade-up"
       data-aos-duration="850"
       data-aos-delay={index * 100}
-      className="group relative flex gap-4 py-5 sm:gap-6 sm:py-7"
+      className="group relative flex h-full min-w-0 items-start gap-4 overflow-hidden rounded-2xl bg-white px-4 py-5 transition-all duration-500 hover:-translate-y-1 hover:bg-[#FCFCFF] hover:shadow-[0_12px_35px_rgba(62,123,214,0.08)] sm:gap-5 sm:px-5 sm:py-6 lg:gap-6 lg:px-6 lg:py-7"
     >
-      {/* TITLE ICON */}
+      {/* ICON CONTAINER */}
 
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#29B6F0]/10 via-[#7A4FD1]/10 to-[#B93FC9]/10 transition-all duration-500 group-hover:from-[#29B6F0]/20 group-hover:via-[#7A4FD1]/20 group-hover:to-[#B93FC9]/20 sm:h-12 sm:w-12">
+      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[15px] bg-[#F2F7FD] transition-all duration-500 group-hover:bg-[#EDF2FF] sm:h-[54px] sm:w-[54px] sm:rounded-[17px]">
+
+        <div className="absolute inset-0 bg-gradient-to-br from-[#29B6F0]/10 via-[#7A4FD1]/10 to-[#B93FC9]/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
         <Icon
-          size={22}
+          size={23}
           strokeWidth={1.8}
-          className="text-[#3E7BD6] transition-all duration-500 group-hover:scale-110 group-hover:text-[#7A4FD1] sm:h-6 sm:w-6"
+          className="relative z-10 text-[#3E7BD6] transition-all duration-500 group-hover:scale-110 group-hover:text-[#7A4FD1] sm:h-6 sm:w-6"
         />
-
-        <span className="absolute inset-0 rounded-xl border border-[#3E7BD6]/10 transition-colors duration-500 group-hover:border-[#7A4FD1]/30" />
       </div>
 
       {/* CONTENT */}
 
-      <div className="min-w-0 flex-1">
-        <h3 className="text-[19px] font-bold leading-snug tracking-[-0.025em] text-[#101828] transition-colors duration-300 group-hover:text-[#3E7BD6] sm:text-[21px] lg:text-[23px]">
-          {model.title}
-        </h3>
+      <div className="relative z-10 min-w-0 flex-1">
 
-        <p className="mt-2 max-w-lg text-[14px] leading-7 text-[#667085] sm:text-[15px] sm:leading-7 lg:text-[15.5px]">
+        <div className="flex items-center justify-between gap-2">
+
+          <h3 className="text-[17px] font-bold leading-snug tracking-[-0.025em] text-[#101828] transition-colors duration-300 group-hover:text-[#3E7BD6] sm:text-[19px] lg:text-[21px]">
+            {model.title}
+          </h3>
+
+          {/* ARROW */}
+
+          <ArrowUpRight
+            size={18}
+            strokeWidth={1.8}
+            className="shrink-0 text-[#AAB4C3] opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#7A4FD1] group-hover:opacity-100"
+          />
+        </div>
+
+        <p className="mt-2 max-w-lg text-[13px] leading-[1.8] text-[#667085] sm:text-[14px] sm:leading-7 lg:text-[15px]">
           {model.description}
         </p>
 
-        {/* GRADIENT UNDERLINE */}
+        {/* BOTTOM GRADIENT ACCENT */}
 
-        <div className="mt-3 h-[2px] w-9 rounded-full bg-gradient-to-r from-[#29B6F0] via-[#7A4FD1] to-[#B93FC9] opacity-60 transition-all duration-500 group-hover:w-16 group-hover:opacity-100" />
+        <div className="mt-4 h-[2px] w-9 rounded-full bg-gradient-to-r from-[#29B6F0] via-[#7A4FD1] to-[#B93FC9] opacity-50 transition-all duration-500 group-hover:w-16 group-hover:opacity-100" />
+
       </div>
+
+      {/* BOTTOM HOVER ACCENT */}
+
+      <div className="pointer-events-none absolute bottom-0 left-4 right-4 h-px origin-left scale-x-0 bg-gradient-to-r from-[#29B6F0]/60 via-[#7A4FD1]/50 to-[#B93FC9]/50 transition-transform duration-500 group-hover:scale-x-100 sm:left-5 sm:right-5 lg:left-6 lg:right-6" />
     </article>
   );
 }
@@ -131,92 +150,82 @@ export default function TheRightShape() {
   return (
     <section
       id="engage"
-      className="relative isolate overflow-hidden bg-white py-10 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden bg-white py-11 sm:py-14 lg:py-[76px]"
     >
       {/* =====================================
-          BACKGROUND DESIGN
+          WHITE BACKGROUND DESIGN
       ===================================== */}
 
-      {/* BASE BACKGROUND */}
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(135deg,#FFFFFF_0%,#F8FAFD_55%,#FCFAFF_100%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-white"
       />
 
-      {/* CYAN GLOW */}
+      {/* SUBTLE CYAN GLOW */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 z-0 h-[260px] w-[260px] animate-pulse rounded-full bg-[#29B6F0]/10 blur-[110px] sm:h-[350px] sm:w-[350px]"
+        className="pointer-events-none absolute -left-40 top-0 z-0 h-[280px] w-[280px] rounded-full bg-[#29B6F0]/[0.045] blur-[110px] sm:h-[360px] sm:w-[360px]"
       />
 
-      {/* VIOLET GLOW */}
+      {/* SUBTLE VIOLET GLOW */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-[25%] z-0 h-[280px] w-[280px] animate-pulse rounded-full bg-[#7A4FD1]/10 blur-[110px] sm:h-[380px] sm:w-[380px]"
-        style={{ animationDelay: "1.5s" }}
-      />
-
-      {/* MAGENTA GLOW */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-[35%] z-0 h-[260px] w-[260px] animate-pulse rounded-full bg-[#B93FC9]/10 blur-[110px] sm:h-[350px] sm:w-[350px]"
-        style={{ animationDelay: "2s" }}
-      />
-
-      {/* SUBTLE GRID */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.12] [background-image:linear-gradient(rgba(41,182,240,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(122,79,209,0.08)_1px,transparent_1px)] [background-size:50px_50px]"
-      />
-
-      {/* TOP GRADIENT LINE */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-[#29B6F0]/40 to-transparent"
+        className="pointer-events-none absolute -right-40 bottom-0 z-0 h-[300px] w-[300px] rounded-full bg-[#7A4FD1]/[0.045] blur-[110px] sm:h-[380px] sm:w-[380px]"
       />
 
       {/* =====================================
           MAIN CONTENT
       ===================================== */}
 
-      <div className="container relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-7 px-4 sm:gap-9 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-10">
+      <div className="container relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-10">
 
-        {/* LEFT CONTENT */}
+        {/* =====================================
+            LEFT CONTENT
+        ===================================== */}
 
         <div
           data-aos="fade-right"
           data-aos-duration="900"
-          className="lg:sticky lg:top-28 lg:h-fit"
+          className="w-full lg:sticky lg:top-28 lg:h-fit"
         >
+
           <Eyebrow>How we engage</Eyebrow>
 
           <h2 className="max-w-xl text-[32px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101828] sm:text-4xl md:text-5xl lg:text-[54px]">
             The right shape
+
             <span className="mt-1 block bg-[linear-gradient(110deg,#29B6F0_0%,#3E7BD6_35%,#7A4FD1_70%,#B93FC9_100%)] bg-clip-text text-transparent">
               for the work.
             </span>
           </h2>
 
-          <p className="mt-4 max-w-sm text-[16px] leading-7 text-[#667085] sm:mt-5 sm:text-[15px] sm:leading-8">
+          <p className="mt-4 max-w-sm text-[14px] leading-7 text-[#667085] sm:mt-5 sm:text-[15px] sm:leading-8 lg:text-base">
             Start with a clear problem. Choose the engagement that fits
             what you need.
           </p>
 
-          {/* DECORATIVE GRADIENT LINE */}
+          {/* GRADIENT ACCENT */}
 
           <div className="mt-5 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#29B6F0] via-[#7A4FD1] to-[#B93FC9] sm:mt-7 sm:w-20" />
+
         </div>
 
-        {/* RIGHT CONTENT */}
+        {/* =====================================
+            RIGHT CONTENT
+        ===================================== */}
 
-        <div className="relative">
-          <div className="relative">
+        <div
+          className="relative w-full"
+          data-aos="fade-left"
+          data-aos-duration="900"
+        >
+
+          {/* ENGAGEMENT CARDS */}
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-1 lg:gap-3">
+
             {engagementModels.map((model, index) => (
               <EngagementItem
                 key={model.title}
@@ -224,7 +233,9 @@ export default function TheRightShape() {
                 index={index}
               />
             ))}
+
           </div>
+
         </div>
       </div>
 
@@ -232,8 +243,9 @@ export default function TheRightShape() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-[#7A4FD1]/40 to-transparent"
+        className="pointer-events-none absolute bottom-0 left-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-[#7A4FD1]/30 to-transparent"
       />
+
     </section>
   );
 }

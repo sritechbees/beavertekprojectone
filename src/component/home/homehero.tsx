@@ -51,9 +51,8 @@ export default function Home() {
 
           {/* FAQ */}
           <GoodQuestions />
-
-         
         </main>
+        
       </App_layout>
     </>
   );

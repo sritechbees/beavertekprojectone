@@ -6,7 +6,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 // =========================================
-// TESTIMONIAL DATA
+// TESTIMONIAL DATA — CONTENT UNCHANGED
 // =========================================
 
 const testimonials = [
@@ -48,21 +48,19 @@ function SectionHeading({
 }) {
   return (
     <div
-      className="mx-auto mb-8 max-w-3xl text-center sm:mb-9 lg:mb-10"
+      className="mx-auto mb-9 max-w-3xl text-center sm:mb-11 lg:mb-12"
       data-aos="fade-up"
       data-aos-duration="850"
     >
-      <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.23em] text-[#3E7BD6] sm:text-xs">
+      <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#3E7BD6] sm:text-xs">
         {eyebrow}
       </p>
 
-      <h2 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#101828] sm:text-4xl lg:text-5xl">
+      <h2 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.045em] text-[#101828] sm:text-4xl lg:text-5xl">
         {title}
       </h2>
 
-      {/* UPDATED DESCRIPTION SIZE */}
-
-      <p className="mx-auto mt-3 max-w-3xl text-[14px] leading-7 text-[#596579] sm:mt-4 sm:text-[15px] sm:leading-8 lg:text-[16px]">
+      <p className="mx-auto mt-3 max-w-3xl text-[13px] leading-7 text-[#596579] sm:mt-4 sm:text-[15px] sm:leading-8 lg:text-base">
         {description}
       </p>
     </div>
@@ -85,27 +83,32 @@ function TestimonialCard({
       data-aos="fade-up"
       data-aos-duration="850"
       data-aos-delay={index * 120}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E7ECF3] bg-white p-5 shadow-[0_5px_20px_rgba(16,24,40,0.04)] transition-all duration-500 hover:border-[#7A4FD1]/35 hover:bg-[#FCFBFF] hover:shadow-[0_12px_32px_rgba(122,79,209,0.10)] sm:p-6"
+      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E8EDF5] bg-white p-5 shadow-[0_8px_30px_rgba(16,24,40,0.045)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-[#7A4FD1]/30 hover:shadow-[0_20px_45px_rgba(62,123,214,0.12)] sm:rounded-[26px] sm:p-6 lg:p-7"
     >
-      {/* HOVER BACKGROUND EFFECT */}
-
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(41,182,240,0.07),transparent_40%,rgba(185,63,201,0.07))] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
       {/* TOP GRADIENT ACCENT */}
 
-      <div className="absolute left-5 right-5 top-0 h-[2px] origin-left scale-x-0 bg-[linear-gradient(90deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] transition-transform duration-500 group-hover:scale-x-100 sm:left-6 sm:right-6" />
+      <div className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[linear-gradient(90deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] transition-transform duration-500 group-hover:scale-x-100" />
 
-      <div className="relative z-10 flex items-center justify-between">
+      {/* SUBTLE HOVER GLOW */}
+
+      <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#29B6F0]/[0.07] opacity-0 blur-[65px] transition-opacity duration-500 group-hover:opacity-100" />
+
+      {/* CARD HEADER */}
+
+      <div className="relative z-10 flex items-center justify-between gap-3">
+
         {/* QUOTE ICON */}
 
-        <span className="bg-[linear-gradient(110deg,#29B6F0_0%,#3E7BD6_40%,#7A4FD1_75%,#B93FC9_100%)] bg-clip-text text-[52px] leading-[0.8] text-transparent transition-transform duration-300 group-hover:scale-105">
-          “
-        </span>
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,rgba(41,182,240,0.12),rgba(122,79,209,0.10))] transition-all duration-500 group-hover:scale-110 group-hover:rotate-[-5deg] sm:h-14 sm:w-14">
+          <span className="mt-3 bg-[linear-gradient(110deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] bg-clip-text text-[48px] font-extrabold leading-none text-transparent sm:text-[54px]">
+            “
+          </span>
+        </div>
 
-        {/* PROJECT */}
+        {/* PROJECT TAG */}
 
         {testimonial.project && (
-          <span className="rounded-full border border-[#29B6F0]/20 bg-gradient-to-r from-[#29B6F0]/10 to-[#7A4FD1]/10 px-3 py-1.5 text-[9px] font-bold text-[#3E7BD6] sm:text-[10px]">
+          <span className="max-w-[65%] rounded-full border border-[#3E7BD6]/15 bg-[#F4F7FD] px-3 py-2 text-right text-[9px] font-bold leading-tight text-[#3E7BD6] transition-colors duration-300 group-hover:border-[#7A4FD1]/25 group-hover:bg-[#F7F3FF] sm:text-[10px]">
             {testimonial.project}
           </span>
         )}
@@ -113,25 +116,63 @@ function TestimonialCard({
 
       {/* TESTIMONIAL TEXT */}
 
-      <blockquote className="relative z-10 my-5 flex-1 text-[12px] leading-[1.8] text-[#596579] sm:my-6 sm:text-[13px] sm:leading-[1.85]">
+      <blockquote className="relative z-10 my-6 flex-1 text-[13px] font-normal leading-[1.9] text-[#596579] transition-colors duration-300 group-hover:text-[#354256] sm:my-7 sm:text-[14px] sm:leading-[1.9]">
         {testimonial.quote}
       </blockquote>
 
+      {/* DIVIDER */}
+
+      <div className="relative z-10 mb-5 h-px w-full bg-[#EAEFF5] transition-colors duration-300 group-hover:bg-[#DCE5F4]" />
+
       {/* CUSTOMER DETAILS */}
 
-      <figcaption className="relative z-10 border-t border-[#E8EDF3] pt-4 transition-colors duration-300 group-hover:border-[#7A4FD1]/20">
-        <strong className="block text-[13px] font-bold text-[#101828] transition-colors duration-300 group-hover:text-[#3E7BD6] sm:text-sm">
-          {testimonial.name}
-        </strong>
+      <figcaption className="relative z-10 flex items-center gap-3">
 
-        <span className="mt-1 block text-[10px] text-[#7A8495] sm:text-xs">
-          {testimonial.role}
-        </span>
+        {/* AVATAR */}
+
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] p-[1.5px] transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-white">
+            <span className="bg-[linear-gradient(110deg,#29B6F0,#3E7BD6,#7A4FD1)] bg-clip-text text-sm font-extrabold text-transparent sm:text-base">
+              {testimonial.name.charAt(0)}
+            </span>
+          </div>
+        </div>
+
+        {/* NAME AND ROLE */}
+
+        <div className="min-w-0">
+          <strong className="block truncate text-[13px] font-bold text-[#101828] transition-colors duration-300 group-hover:text-[#3E7BD6] sm:text-sm">
+            {testimonial.name}
+          </strong>
+
+          <span className="mt-1 block text-[10px] font-medium text-[#8490A2] sm:text-xs">
+            {testimonial.role}
+          </span>
+        </div>
+
+        {/* VERIFIED DECORATIVE ICON */}
+
+        <div className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3F7FC] text-[#3E7BD6] transition-all duration-300 group-hover:bg-[#EEF2FF]">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12.5L9.5 17L19 7"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
       </figcaption>
 
-      {/* BOTTOM GRADIENT ACCENT */}
+      {/* BOTTOM GRADIENT LINE */}
 
-      <div className="relative z-10 mt-4 h-[3px] w-10 rounded-full bg-[linear-gradient(90deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] opacity-70 transition-all duration-500 group-hover:w-full group-hover:opacity-100" />
+      <div className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-[linear-gradient(90deg,#29B6F0,#3E7BD6,#7A4FD1,#B93FC9)] transition-transform duration-500 group-hover:scale-x-100" />
     </figure>
   );
 }
@@ -161,43 +202,16 @@ export default function DrivingSuccess() {
   return (
     <section
       id="customer-testimonials"
-      className="relative isolate overflow-hidden bg-white py-10 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden bg-white py-11 sm:py-14 lg:py-[72px]"
     >
-      {/* =====================================
-          BACKGROUND DESIGN
-      ===================================== */}
-
-      {/* BASE BACKGROUND */}
+      {/* BACKGROUND */}
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(135deg,#FFFFFF_0%,#F8FAFD_55%,#FCFAFF_100%)]"
       />
 
-      {/* CYAN GLOW */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-0 z-0 h-[260px] w-[260px] animate-pulse rounded-full bg-[#29B6F0]/10 blur-[100px] sm:h-[350px] sm:w-[350px]"
-      />
-
-      {/* VIOLET GLOW */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-[30%] z-0 h-[280px] w-[280px] animate-pulse rounded-full bg-[#7A4FD1]/10 blur-[110px] sm:h-[380px] sm:w-[380px]"
-        style={{ animationDelay: "1.5s" }}
-      />
-
-      {/* MAGENTA GLOW */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-[35%] z-0 h-[250px] w-[250px] animate-pulse rounded-full bg-[#B93FC9]/10 blur-[110px] sm:h-[350px] sm:w-[350px]"
-        style={{ animationDelay: "2s" }}
-      />
-
-      {/* SUBTLE GRID */}
+      
 
       <div
         aria-hidden="true"
@@ -211,11 +225,10 @@ export default function DrivingSuccess() {
         className="pointer-events-none absolute left-0 top-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-[#29B6F0]/40 to-transparent"
       />
 
-      {/* =====================================
-          MAIN CONTENT
-      ===================================== */}
+      {/* MAIN CONTENT */}
 
       <div className="container relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+
         {/* SECTION HEADING */}
 
         <SectionHeading
@@ -233,7 +246,7 @@ export default function DrivingSuccess() {
 
         {/* TESTIMONIAL CARDS */}
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-5">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {testimonials.map((testimonial, index) => (
             <TestimonialCard
               key={testimonial.name}

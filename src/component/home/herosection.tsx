@@ -20,7 +20,7 @@ const projects = [
   { id: "tractor", name: "Tractor", image: "/product/Tractor.png" },
   { id: "medisync", name: "MediSync", image: "/product/MediSync.png" },
   { id: "easymedi", name: "EasyMedi", image: "/product/EasyMedi Pharmacy Management.png" },
-  { id: "medflow", name: "MedFlow AI", image: "/product/End-to-End Digital Transformation.jpg" },
+  { id: "medflow", name: "MedFlow AI", image: "/product/MedFlow.png" },
 ];
 
 /* ================================================================
