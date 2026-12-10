@@ -296,7 +296,7 @@ export default function Footer() {
     </Link>
 
     <Link
-      href="https://www.linkedin.com/company/beavertek"
+      href="https://www.linkedin.com/company/beavertek-innovative-technology/home/"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="LinkedIn"
