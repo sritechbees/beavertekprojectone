@@ -688,7 +688,7 @@ function Contactform() {
 
                   {/* INSTAGRAM */}
                   <a
-                    href="https://www.instagram.com/beavertek_ai/"
+                    href="https://www.instagram.com/beaverhealth.ai/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-aos="fade-up"
