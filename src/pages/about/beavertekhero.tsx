@@ -35,7 +35,7 @@ export default function Beavertekhero() {
     <>
       <section
         id="top"
-        className="relative isolate scroll-mt-8 overflow-hidden bg-[#050507] text-white"
+        className="relative isolate scroll-mt-8 mt-11 overflow-hidden bg-[#050507] text-white"
         aria-labelledby="about-title"
       >
         {/* Background accents */}
@@ -63,7 +63,7 @@ export default function Beavertekhero() {
 
             <h1
               id="about-title"
-              className="max-w-3xl text-[29px] leading-[1.15] font-bold tracking-[-0.045em] text-white sm:text-[36px] md:text-[41px] lg:text-[40px] xl:text-[46px]"
+              className="max-w-3xl text-[29px] leading-[1.15] font-extrabold tracking-[-0.045em] text-white sm:text-[36px] md:text-[41px] lg:text-[40px] xl:text-[46px]"
             >
               Senior technology people. Built for{" "}
               <span className="bg-[linear-gradient(135deg,#29B6F0_0%,#3E7BD6_35%,#7A4FD1_65%,#B93FC9_100%)] bg-clip-text text-transparent">

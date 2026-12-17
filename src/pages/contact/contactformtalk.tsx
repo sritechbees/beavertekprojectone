@@ -14,6 +14,7 @@ import {
   parsePhoneNumberFromString,
   type CountryCode,
 } from "libphonenumber-js/max";
+import App_layout from "@/component/layout/app_layout";
 
 const BEAVERTEK_GRADIENT =
   "linear-gradient(135deg,#29B6F0 0%,#3E7BD6 35%,#7A4FD1 65%,#B93FC9 100%)";
@@ -262,6 +263,7 @@ function Contactformtalk() {
     "mb-1.5 block text-sm font-semibold text-[#0B0F14] sm:mb-2 sm:text-[14px]";
 
   return (
+    <App_layout>
     <div>
       {/* CONTACT SECTION */}
       <section
@@ -272,6 +274,7 @@ function Contactformtalk() {
           sm:px-4 sm:py-11
           md:px-5 md:py-12
           lg:px-6 lg:py-14
+          lg:mt-20
           xl:px-8
         "
       >
@@ -887,6 +890,7 @@ function Contactformtalk() {
         </div>
       )}
     </div>
+    </App_layout>
   );
 }
 
