@@ -307,15 +307,7 @@ export default function Footer() {
     >
       <FaLinkedinIn size={16} />
     </Link>
- <Link
-      href="https://twitter.com/beavertekinc"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Twitter"
-      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2A2A30] bg-[#121212] text-[#A0A0A8] transition-all duration-300 hover:-translate-y-1 hover:border-[#3E7BD6] hover:bg-[#3E7BD6]/10 hover:text-[#29B6F0]"
-    >
-      <FaTwitter size={16} />
-    </Link>
+ 
    
   </div>
 </div>

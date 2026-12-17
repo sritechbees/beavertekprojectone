@@ -267,6 +267,7 @@ function Contactformtalk() {
     <div>
       {/* CONTACT SECTION */}
       <section
+        id="contactform"
         className="
           relative overflow-hidden
           bg-[linear-gradient(135deg,#000000_0%,#0A0A0A_30%,#121212_70%,#1A1A1E_100%)]
@@ -274,7 +275,6 @@ function Contactformtalk() {
           sm:px-4 sm:py-11
           md:px-5 md:py-12
           lg:px-6 lg:py-14
-          lg:mt-20
           xl:px-8
         "
       >

@@ -240,20 +240,25 @@ export default function SiteHeader() {
   }, [pathname]);
 
   // Scroll to linked home section after arriving from another page
-  useEffect(() => {
-    if (pathname !== "/") return;
+ 
+  
+useEffect(() => {
+  const hash = window.location.hash;
 
-    const hash = window.location.hash;
-    if (!hash) return;
+  if (!hash) return;
 
-    const sectionId = hash.slice(1);
+  const sectionId = decodeURIComponent(hash.slice(1));
 
-    const timer = window.setTimeout(() => {
-      scrollToSection(sectionId);
-    }, 150);
+  const timer = window.setTimeout(() => {
+    const target = document.getElementById(sectionId);
 
-    return () => window.clearTimeout(timer);
-  }, [pathname, scrollToSection]);
+    if (!target) return;
+
+    scrollToSection(sectionId);
+  }, 350);
+
+  return () => window.clearTimeout(timer);
+}, [pathname, scrollToSection]);
 
   // Close mobile menu with Escape and lock background scrolling
   useEffect(() => {
@@ -462,7 +467,7 @@ export default function SiteHeader() {
         {/* DESKTOP CTA */}
         <div className="hidden shrink-0 xl:block">
           <Link
-            href="/contact/contactformtalk"
+            href="/contact/herosection#contactform"
             className="group relative isolate inline-flex h-[42px] items-center justify-center gap-2 overflow-hidden rounded-full border border-[#29B6F0]/40 bg-[#080B12] px-4 text-[13px] font-semibold text-white shadow-[0_4px_18px_rgba(41,182,240,0.10)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#29B6F0]/80 hover:shadow-[0_8px_25px_rgba(41,182,240,0.22)] 2xl:h-[44px] 2xl:px-5 2xl:text-sm"
           >
             <span className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#29B6F0] via-[#3E7BD6] to-[#7A4FD1] transition-transform duration-500 ease-out group-hover:scale-x-100" />
@@ -687,9 +692,9 @@ export default function SiteHeader() {
           </div>
 
           {/* MOBILE CTA */}
-          <div className="mt-6 w-full">
+          <div className="mt-10 w-full sm:mt-6">
             <Link
-              href="/contact/herosection"
+              href="/contact/herosection#contactform"
               tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={() => {
                 setMobileMenuOpen(false);
