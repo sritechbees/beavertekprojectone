@@ -263,7 +263,7 @@ function Contactformtalk() {
     "mb-1.5 block text-sm font-semibold text-[#0B0F14] sm:mb-2 sm:text-[14px]";
 
   return (
-    <App_layout>
+    
     <div>
       {/* CONTACT SECTION */}
       <section
@@ -890,7 +890,7 @@ function Contactformtalk() {
         </div>
       )}
     </div>
-    </App_layout>
+   
   );
 }
 

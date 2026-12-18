@@ -1,21 +1,24 @@
 
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
+import App_layout from "@/component/layout/app_layout";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import App_layout from "@/component/layout/app_layout";
-import Contactformtalk from "./contactformtalk";
+
+
 import Head from "next/head";
+import Contactformtalk from "./contactformtalk";
+import FAQSection from "./faqsection";
 
-const GRADIENT =
-  "linear-gradient(135deg,#29B6F0 0%,#3E7BD6 35%,#7A4FD1 65%,#B93FC9 100%)";
+export default function Herosection() {
+  /* =========================================================
+     AOS
+  ========================================================= */
 
-export default function HeroSection() {
   useEffect(() => {
     AOS.init({
-      duration: 900,
+      duration: 750,
       once: true,
       offset: 60,
       easing: "ease-out-cubic",
@@ -37,58 +40,92 @@ export default function HeroSection() {
       </Head>
 
       {/* =========================================================
-          HERO SECTION
-      ========================================================== */}
+          CONTACT HERO
+      ========================================================= */}
 
-      <section
+    <section
         className="
           relative
-          isolate
-          w-full
+          mt-20
+          flex
+          h-auto
+          min-h-0
+          flex-col
           overflow-hidden
-          bg-black
-            max-sm:mt-20
-          md:min-h-[560px]
-          lg:min-h-[600px]
+          bg-[#02030D]
+
+          md:block
+          md:h-[410px]
+          md:min-h-[410px]
+
+          lg:h-[440px]
+          lg:min-h-[440px]
+
+          xl:h-[455px]
+          xl:min-h-[455px]
         "
       >
-        {/* =========================================================
-            BACKGROUND IMAGE
-        ========================================================== */}
+        {/* =======================================================
+            RIGHT SIDE IMAGE
+        ======================================================= */}
 
         <div
           className="
             relative
+            order-1
             h-[220px]
             w-full
             shrink-0
-            bg-cover
-            bg-center
-            bg-no-repeat
+            overflow-hidden
 
-            sm:h-[280px]
+            sm:h-[260px]
 
             md:absolute
-            md:inset-0
-            md:-z-20
+            md:inset-y-0
+            md:right-0
+            md:order-none
             md:h-auto
-            md:bg-top
+            md:w-[58%]
+
+            lg:w-[56%]
+
+            xl:w-[55%]
           "
-          style={{
-            backgroundImage: "url('/contact/contacthero.png')",
-          }}
         >
-          {/* Mobile Image Overlay */}
+          {/* Image */}
 
           <div
             className="
               absolute
               inset-0
-              bg-black/10
+              bg-cover
+              bg-center
+              bg-no-repeat
+            "
+            style={{
+              backgroundImage: "url('/contact/contacthero1.png')",
+            }}
+          />
 
-              md:hidden
+          {/* Image soft left transition */}
+
+          <div
+            className="
+              absolute
+              inset-y-0
+              left-0
+              hidden
+              w-[45%]
+              bg-gradient-to-r
+              from-[#02030D]
+              via-[#02030D]/20
+              to-transparent
+
+              md:block
             "
           />
+
+          {/* Mobile image bottom transition */}
 
           <div
             className="
@@ -97,231 +134,360 @@ export default function HeroSection() {
               bottom-0
               h-20
               bg-gradient-to-t
-              from-black
+              from-[#02030D]
               to-transparent
 
               md:hidden
             "
           />
+
+          {/* Subtle image darkening */}
+
+          <div
+            className="
+              absolute
+              inset-0
+              bg-black/10
+            "
+          />
         </div>
 
-        {/* =========================================================
-            DARK OVERLAY
-        ========================================================== */}
-
-        <div className="absolute inset-0 -z-10 hidden bg-black/10 md:block" />
-
-        {/* =========================================================
-            SUBTLE GRADIENT OVERLAY
-        ========================================================== */}
-
-        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-black/20 via-black/45 to-black/20 md:block" />
-
-        {/* =========================================================
-            HERO CONTENT
-        ========================================================== */}
+        {/* =======================================================
+            LEFT DARK CONTENT BACKGROUND
+        ======================================================= */}
 
         <div
-  className="
-    relative
-    z-10
-    mx-auto
-    flex
-    min-h-0
-    w-full
-    max-w-7xl
-    items-center
-    justify-center
-    px-4
-    py-8
-    text-center
+          className="
+            absolute
+            inset-y-0
+            left-0
+            z-[1]
+            hidden
+            w-full
+            bg-gradient-to-r
+            from-[#02030D]
+            via-[#02030D]
+            to-transparent
 
-    sm:px-6
-    sm:py-10
+            md:block
+            md:w-[62%]
 
-    md:min-h-[520px]
-    md:translate-y-6
-    md:px-8
-    md:py-16
+            lg:w-[60%]
 
-    lg:min-h-[560px]
-    lg:translate-y-8
-    lg:px-10
-    lg:py-18
+            xl:w-[58%]
+          "
+        />
 
-    xl:min-h-[580px]
-  "
->
-          <div className="w-full max-w-4xl">
-            {/* =====================================================
-                BEAVERTEK
-            ====================================================== */}
+        {/* =======================================================
+            SUBTLE BRAND GRADIENT
+        ======================================================= */}
 
-            <p
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="
-                mb-3
-                text-[11px]
-                font-bold
-                uppercase
-                tracking-[0.24em]
-                sm:mb-4
-                sm:text-xs
-                md:text-sm
-              "
-              style={{
-                backgroundImage: GRADIENT,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              BEAVERTEK
-            </p>
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            z-[2]
+            bg-gradient-to-br
+            from-[#29B6F0]/5
+            via-transparent
+            to-[#B93FC9]/10
+          "
+        />
 
-            {/* =====================================================
-                MAIN HEADING
-            ====================================================== */}
+        {/* =======================================================
+            MAIN CONTENT
+        ======================================================= */}
 
-            <h1
-              data-aos="fade-up"
-              data-aos-delay="180"
-              className="
-                mx-auto
-                max-w-3xl
-                text-[28px]
-                font-extrabold
-                leading-[1.12]
-                tracking-tight
-                text-white
-                sm:text-3xl
-                md:text-[40px]
-                lg:text-[48px]
-                xl:text-[54px]
-              "
-            >
-              Let&apos;s Build{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: GRADIENT,
-                }}
-              >
-                Something Great
-              </span>{" "}
-              Together
-            </h1>
+        <div
+          className="
+            relative
+            z-10
+            order-2
+            mx-auto
+            flex
+            w-full
+            max-w-7xl
+            items-center
+            px-5
+            py-8
 
-            {/* =====================================================
-                SECTION TITLE
-            ====================================================== */}
+            sm:px-6
+            sm:py-9
 
-            <h2
-              data-aos="fade-up"
-              data-aos-delay="260"
-              className="
-                mx-auto
-                mt-4
-                text-lg
-                font-semibold
-                text-white
-                sm:mt-5
-                sm:text-xl
-                md:text-2xl
-                lg:text-[26px]
-              "
-            >
-              BeaverTek IT Services
-            </h2>
+            md:h-full
+            md:px-8
+            md:py-0
 
-            {/* =====================================================
-                DESCRIPTION
-            ====================================================== */}
+            lg:px-10
 
-            <p
-              data-aos="fade-up"
-              data-aos-delay="340"
-              className="
-                mx-auto
-                mt-4
-                max-w-2xl
-                text-[13px]
-                leading-5
-                text-white/75
-                sm:mt-5
-                sm:text-sm
-                sm:leading-6
-                md:text-base
-                md:leading-7
-                lg:max-w-3xl
-              "
-            >
-              Whether you&apos;re looking for a custom IT solution, want to
-              collaborate on a project, or just have a question our team is
-              here to help. Reach out and let&apos;s start a conversation that
-              could transform your business.
-            </p>
+            xl:px-12
+          "
+        >
+          <div
+            className="
+              w-full
+              max-w-2xl
 
-            {/* =====================================================
-                CTA
-            ====================================================== */}
+              md:max-w-[600px]
+
+              lg:max-w-[640px]
+            "
+          >
+            {/* ===================================================
+                LABEL
+            =================================================== */}
 
             <div
-              data-aos="fade-up"
-              data-aos-delay="420"
+              data-aos="fade-right"
+              data-aos-duration="700"
+              data-aos-delay="100"
               className="
-                mt-6
-                flex
-                justify-center
-                sm:mt-7
+                inline-flex
+                items-center
+                rounded-full
+                border
+                border-[#2A2A30]
+                bg-[#121212]/70
+                px-3
+                py-1.5
+                backdrop-blur-xl
+                shadow-[0_8px_25px_rgba(0,0,0,.22)]
+
+                sm:px-4
+                sm:py-2
               "
             >
-              <Link
-                href="#contactformtalk"
+              <span
                 className="
-                  inline-flex
-                  items-center
-                  rounded-full
+                  text-[9px]
+                  font-bold
+                  uppercase
+                  tracking-[0.25em]
+                  text-[#29B6F0]
+
+                  sm:text-[10px]
+
+                  md:text-[11px]
+                "
+              >
+                Get in Touch
+              </span>
+            </div>
+
+            {/* ===================================================
+                HEADING
+            =================================================== */}
+
+            <h1
+              data-aos="fade-right"
+              data-aos-duration="800"
+              data-aos-delay="180"
+              className="
+                mt-4
+                text-[32px]
+                font-extrabold
+                leading-[1.04]
+                tracking-[-0.045em]
+                text-white
+                drop-shadow-[0_6px_25px_rgba(0,0,0,0.35)]
+
+                sm:text-[38px]
+                sm:leading-[1.05]
+
+                md:text-[45px]
+
+                lg:text-[47px]
+
+                xl:text-[55px]
+
+                2xl:text-[60px]
+              "
+            >
+              Let&apos;s start with a{" "}
+
+              <span
+                className="
+                  mt-1.5
+                  block
                   bg-gradient-to-r
                   from-[#29B6F0]
                   via-[#3E7BD6]
                   to-[#B93FC9]
-                  px-5
-                  py-2.5
-                  text-xs
-                  font-semibold
-                  text-white
-                  shadow-lg
-                  shadow-[#29B6F0]/20
-                  transition-all
-                  duration-300
-                  hover:scale-[1.03]
-                  hover:shadow-xl
-                  hover:shadow-[#7A4FD1]/25
-                  sm:px-6
-                  sm:py-3
-                  sm:text-sm
+                  bg-clip-text
+                  font-extrabold
+                  text-transparent
                 "
               >
-                Let&apos;s Talk
-              </Link>
+                conversation.
+              </span>
+            </h1>
+
+            {/* ===================================================
+                DIVIDER
+            =================================================== */}
+
+            <div
+              data-aos="fade-right"
+              data-aos-duration="700"
+              data-aos-delay="280"
+              className="
+                mt-5
+                flex
+                items-center
+                gap-1.5
+              "
+            >
+              <span
+                className="
+                  h-[3px]
+                  w-12
+                  rounded-full
+                  bg-gradient-to-r
+                  from-[#29B6F0]
+                  to-[#3E7BD6]
+
+                  sm:w-16
+                "
+              />
+
+              <span
+                className="
+                  h-[3px]
+                  w-6
+                  rounded-full
+                  bg-gradient-to-r
+                  from-[#7A4FD1]
+                  to-[#B93FC9]
+
+                  sm:w-8
+                "
+              />
             </div>
+
+            {/* ===================================================
+                DESCRIPTION
+            =================================================== */}
+
+            <p
+              data-aos="fade-right"
+              data-aos-duration="800"
+              data-aos-delay="360"
+              className="
+                mx-auto
+                mt-4
+                max-w-lg
+                text-[12px]
+                leading-5.5
+                text-[#D4D4D8]
+
+                sm:mt-5
+                sm:text-[13px]
+                sm:leading-6
+
+                md:text-sm
+                md:leading-7
+
+                lg:mx-0
+                lg:text-[15px]
+                lg:leading-7
+
+                xl:text-base
+              "
+            >
+              Tell us what you&apos;re trying to build.
+              A senior BeaverTek engineer
+              will respond personally —
+              usually within one business day.
+              No call center.
+              No sales funnel.
+              Just a real conversation.
+            </p>
           </div>
         </div>
+
+        {/* =======================================================
+            SUBTLE EDGE GLOW
+        ======================================================= */}
+
+        <div
+          className="
+            pointer-events-none
+            absolute
+            right-[18%]
+            top-1/2
+            z-[3]
+            hidden
+            h-52
+            w-52
+            -translate-y-1/2
+            rounded-full
+            bg-[#29B6F0]/5
+            blur-[90px]
+
+            lg:block
+          "
+        />
+
+        {/* =======================================================
+            DECORATIVE CIRCLES
+        ======================================================= */}
+
+        <div
+          className="
+            pointer-events-none
+            absolute
+            left-5
+            top-24
+            z-[4]
+            hidden
+            h-16
+            w-16
+            rounded-full
+            border
+            border-[#3E7BD6]/20
+
+            xl:block
+          "
+        />
+
+        <div
+          className="
+            pointer-events-none
+            absolute
+            bottom-16
+            right-8
+            z-[4]
+            hidden
+            h-20
+            w-20
+            rounded-full
+            border
+            border-[#7A4FD1]/20
+
+            xl:block
+          "
+        />
+ 
       </section>
 
       {/* =========================================================
-          CONTACT FORM SECTION
-          ID USED BY "LET'S TALK" BUTTON
-      ========================================================== */}
-
-      <section
+          CONTACT FORM
+      ========================================================= */}
+       <section
         id="contactformtalk"
         className="scroll-mt-20 sm:scroll-mt-24"
       >
-        <Contactformtalk />
+        <Contactformtalk/>
+      
       </section>
+     
+
+      {/* =========================================================
+          FAQ
+      ========================================================= */}
+
+   <FAQSection/>
     </App_layout>
   );
 }

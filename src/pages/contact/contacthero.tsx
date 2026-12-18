@@ -9,6 +9,7 @@ import "aos/dist/aos.css";
 import Contactform from "./contactform";
 import FAQSection from "./faqsection";
 import Head from "next/head";
+import Contactformtalk from "./contactformtalk";
 
 export default function ContactHero() {
   /* =========================================================
@@ -472,7 +473,7 @@ export default function ContactHero() {
       {/* =========================================================
           CONTACT FORM
       ========================================================= */}
-
+ 
       <Contactform />
 
       {/* =========================================================
